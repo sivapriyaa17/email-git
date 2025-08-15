@@ -1,0 +1,20 @@
+service: rest-api
+
+frameworkVersion: '4'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: dev
+  region: us-east-1
+
+functions:
+  sendEmail:
+    handler: handler.sendEmail
+    events:
+      - httpApi:
+          path: /send-email
+          method: post
+
+plugins:
+  - serverless-offline
